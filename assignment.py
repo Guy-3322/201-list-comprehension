@@ -3,27 +3,31 @@
 # You can use the test functions with assertion statements to see if your code is working properly
 
 def getIntegers(myList):
-    # myList : expected list or tuple
-    # iterate through myList and add all the integers to the new list
-    integers = []
+    removezero = [int(x) if x.is_integer() else x for x in myList]
+    myList = removezero
+    for i in myList:  
+       try:
+          myList = [x for x in myList if isinstance(x, int)]
+       except:
+          pass
+    return myList
 
-    return integers
 
 def getFactors(myList,number):
-    # myList : expected list or tuple
-    # number : integer
-    # iterate through the list and add the number to the list if
-    # it is a factor of the number
-    factors = []
-
+    factors=[]
+    for i in myList:
+       if number % i == 0:
+          factors.append(i)
     return factors
 
-def getNegatives(myList):
-    # myList : expected list or tuple
-    # iterate through myList and add all the negative numbers to the new list
-    negatives = []
 
-    return negatives
+def getNegatives(myList):
+   negatives = []   
+   for i in myList:
+    if i < 0:
+       negatives.append(i)
+   return negatives
+
 
 
 def test1():
